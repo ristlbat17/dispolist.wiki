@@ -11,8 +11,10 @@ By default the vm `teplasweb1` has only 12 gb available space therefore you'll n
 ## 3. Get Docker Image
 Make sure you change the release and build numbers to current ones.
 
-``` bash
-λ docker pull ristl17/dispolist:20190509.1
+```powershell
+docker pull ristl17/dispolist:20190509.1
+```
+```text
 20190509.1: Pulling from ristl17/dispolist
 Status: Downloaded newer image for ristl17/dispolist:20190509.1
 ```
@@ -20,26 +22,28 @@ Status: Downloaded newer image for ristl17/dispolist:20190509.1
 ## 4. Copy Docker Image to USB Drive
 Show docker images.
 
-``` bash
-λ docker image ls
+```powershell
+docker image ls
+```
+```text
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
 ristl17/dispolist   20190509.1          96cae877152d        14 hours ago        337MB
 ```
 
 Change directory. For example
-``` bash
+```powershell
 E:
 ```
 
 Copy image to directory.
-``` bash
+```powershell
 docker save -o dispolist ristl17/dispolist:20190509.1
 ```
 
 ## 5. Copy Docker Image to Ubuntu VM
 In order to copy the files you'll need to plug in the usb stick and then copy the files to a local disk and then use `pscp` or `WinSCP` for copying the files to the targe machine. For example
 
-``` bash
+```bash
 pscp -r -i C:\Temp\ trpadmin@teplasweb1:/usr/trpadmin/
 ```
 
@@ -47,21 +51,23 @@ pscp -r -i C:\Temp\ trpadmin@teplasweb1:/usr/trpadmin/
 
 ## 1. Load the images from file
 ```bash
-λ sudo docker load -i dispolist
+sudo docker load -i dispolist
+```
+```text
 Loaded image: ristl17/dispolist:20190509.1
 ```
 
 ## 2. Update Compose File
 Update image release and build number inside docker compose file if necessary.
 ```bash
-λ sudo nano docker-compose.yml
+sudo nano docker-compose.yml
 ```
 
 ## 3. Run the new Version
 ```bash
 sudo docker-compose up -d
-
-ristlbat17disposition_dispolistdb_1 is up-to-date
-Recreating 7f4b5d7d0a44_ristlbat17disposition_dispolist_1 ... done
 ```
-
+```text
+dispolisten-software_dispolistdb_1_a76f5c2ace82 is up-to-date
+Recreating dispolisten-software_dispolist_1_ff8d453b5bae ... done
+```
